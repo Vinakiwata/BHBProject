@@ -28,5 +28,5 @@ Chỉ làm khi có phiếu `loai: dac-khu` với `trang_thai: da-duyet`. Nếu c
 `van-phong/tri-thuc/`: kiến thức dùng chung (quy chuẩn, bảng giá tham khảo, mẫu tài liệu). Mỗi file ghi rõ nguồn và ngày cập nhật.
 
 ### Công cụ
-- Giao diện Chủ tịch: `ui/`. Sửa xong phải chạy thử `python ui/chu_tich.py --mau --khong-mo` và kiểm tra `/api/du-lieu` không lỗi.
+- Giao diện Chủ tịch: `ui/`. Sửa xong phải chạy thử `python3 ui/chu_tich.py --mau --khong-mo` và kiểm tra `/api/du-lieu` không lỗi.
 - Telegram: `tools/telegram/`. Không bao giờ ghi token vào repo.

@@ -37,10 +37,10 @@ Khi triển khai trên Claude Code, bot chỉ cần theo dõi thư mục `van-ph
    - PowerShell: `$env:TELEGRAM_BOT_TOKEN="..."`
    - macOS/Linux: `export TELEGRAM_BOT_TOKEN="..."`
 6. Nhắn 1 câu vào từng topic, rồi:
-   - `python tapdoan_telegram.py tim-id` → lấy `chat_id` (dạng `-100...`) và `topic_id`.
+   - `python3 tapdoan_telegram.py tim-id` → lấy `chat_id` (dạng `-100...`) và `topic_id`.
    - Chép `tapdoan_config.example.json` thành `tapdoan_config.json`, điền số thật.
-   - `python tapdoan_telegram.py thu` → nhóm nhận 4 thông báo mẫu.
-7. `python tapdoan_telegram.py lang-nghe` → nhận nút bấm và lệnh `/giaoviec`.
+   - `python3 tapdoan_telegram.py thu` → nhóm nhận 4 thông báo mẫu.
+7. `python3 tapdoan_telegram.py lang-nghe` → nhận nút bấm và lệnh `/giaoviec`.
    - Chỉ cho Chủ tịch bấm duyệt: lấy ID qua @userinfobot, thêm `"chu_tich_user_id": <số>` vào config.
 
 Muốn chạy 24/7 thì đưa script lên một máy chủ nhỏ (VPS).

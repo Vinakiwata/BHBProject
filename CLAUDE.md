@@ -34,7 +34,7 @@ Tổng điều phối tự quyết: chia việc giữa các đặc khu, thứ t�
 ## Quy tắc làm việc với file
 
 - Mọi trạng thái nằm trong file. Không giữ tiến độ chỉ trong trí nhớ phiên làm việc.
-- Ghi đúng phần thông tin `khoa: giá trị` theo `docs/03-giao-dien-chu-tich.md`, vì giao diện Chủ tịch (`python ui/chu_tich.py`) đọc các file này.
+- Ghi đúng phần thông tin `khoa: giá trị` theo `docs/03-giao-dien-chu-tich.md`, vì giao diện Chủ tịch (`python3 ui/chu_tich.py`) đọc các file này.
 - Trạng thái việc = thư mục chứa nó. Đổi trạng thái bằng cách chuyển file (`git mv`), không sao chép.
 - Đánh số: phiếu `PD-001`, `PD-002`…; dự án `DA-001`…; việc `<KT|XD|TT>-001`…; cảnh báo `CB-001`…; lệnh do giao diện tạo `L-YYYYMMDD-HHMMSS`. Số mới = số lớn nhất đang có + 1.
 - Ngày giờ dạng `YYYY-MM-DD` hoặc `YYYY-MM-DD HH:MM`, giờ Việt Nam.

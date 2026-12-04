@@ -61,5 +61,5 @@ Với `chi-tien`, gọi thêm `ban-tai-chinh` để xác nhận số tiền và 
 ## 4. Sau khi trình
 - Không làm việc đang chờ duyệt. Các việc khác không phụ thuộc vẫn làm bình thường.
 - Commit: `Trình duyệt PD-xxx: <tiêu đề>`.
-- Báo Chủ tịch: "Đã trình PD-xxx, mời Chủ tịch xem trên giao diện (`python ui/chu_tich.py`)."
+- Báo Chủ tịch: "Đã trình PD-xxx, mời Chủ tịch xem trên giao diện (`python3 ui/chu_tich.py`)."
 - Quyết định của Chủ tịch được xử lý ở skill `bat-dau-phien`.

@@ -22,8 +22,8 @@ Repo này lưu toàn bộ quy trình, nội dung và code của dự án.
 ## Giao diện Chủ tịch
 
 ```bash
-python ui/chu_tich.py --mau   # xem thử với dữ liệu mẫu
-python ui/chu_tich.py         # dữ liệu thật của tập đoàn
+python3 ui/chu_tich.py --mau   # xem thử với dữ liệu mẫu
+python3 ui/chu_tich.py         # dữ liệu thật của tập đoàn
 ```
 
 ## Trạng thái hiện tại (2026-12-04)
@@ -36,7 +36,7 @@ python ui/chu_tich.py         # dữ liệu thật của tập đoàn
 
 ## Bước tiếp theo
 
-1. Chủ tịch mở giao diện (`python ui/chu_tich.py`), đọc và duyệt phiếu PD-001. Ghi vào ô ghi chú dự án nội bộ đầu tiên muốn chạy thử.
+1. Chủ tịch mở giao diện (`python3 ui/chu_tich.py`), đọc và duyệt phiếu PD-001. Ghi vào ô ghi chú dự án nội bộ đầu tiên muốn chạy thử.
 2. Mở Claude Code trong repo, gõ `/bat-dau-phien`. Tổng điều phối sẽ thi hành: Ban Hạ tầng AI dựng Đặc khu Quy hoạch kiến trúc.
 
 ## Bảo mật

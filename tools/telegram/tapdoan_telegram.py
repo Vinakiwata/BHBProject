@@ -4,9 +4,9 @@ Kênh liên lạc Tập đoàn – Telegram
 Chỉ dùng thư viện có sẵn của Python 3.8+ (không cần cài thêm gì).
 
 Cách dùng:
-  python tapdoan_telegram.py tim-id                  # Bước 4: tìm chat_id và id các topic
-  python tapdoan_telegram.py thu                     # Bước 6: gửi thử các loại thông báo
-  python tapdoan_telegram.py lang-nghe               # Bước 7: nhận nút bấm Duyệt/Từ chối và lệnh /giaoviec
+  python3 tapdoan_telegram.py tim-id                  # Bước 4: tìm chat_id và id các topic
+  python3 tapdoan_telegram.py thu                     # Bước 6: gửi thử các loại thông báo
+  python3 tapdoan_telegram.py lang-nghe               # Bước 7: nhận nút bấm Duyệt/Từ chối và lệnh /giaoviec
 
 Cấu hình (đặt biến môi trường, KHÔNG ghi token vào file):
   Windows (PowerShell):  $env:TELEGRAM_BOT_TOKEN="123456:ABC..."

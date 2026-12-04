@@ -32,7 +32,7 @@ Ghi chú của Chủ tịch trong quyết định là **điều kiện bắt bu�
 
 ## 4. Báo Chủ tịch
 Trả lời ngắn, theo thứ tự:
-1. **Cần Chủ tịch:** số phiếu đang chờ duyệt (nhắc mở `python ui/chu_tich.py`).
+1. **Cần Chủ tịch:** số phiếu đang chờ duyệt (nhắc mở `python3 ui/chu_tich.py`).
 2. **Đã thi hành:** các quyết định vừa thi hành.
 3. **Lệnh mới:** đã nhận, sẽ chia thế nào.
 4. **Cảnh báo và trễ hạn.**

@@ -3,8 +3,8 @@
 Giao diện Chủ tịch – Tập đoàn Đặc khu AI
 
 Chạy:
-  python ui/chu_tich.py --mau      # xem thử với dữ liệu mẫu (bản sao tạm, không đụng repo)
-  python ui/chu_tich.py            # dữ liệu thật ở thư mục gốc repo
+  python3 ui/chu_tich.py --mau      # xem thử với dữ liệu mẫu (bản sao tạm, không đụng repo)
+  python3 ui/chu_tich.py            # dữ liệu thật ở thư mục gốc repo
 
 Tham số: --cong 8765  --goc <thư mục dữ liệu>  --khong-mo
 Chỉ dùng thư viện có sẵn của Python 3.8+. Chỉ nghe ở 127.0.0.1.
@@ -316,13 +316,13 @@ def main():
         GOC = Path(a.goc).resolve() if a.goc else REPO
         if not (GOC / "van-phong").exists() and not (GOC / "dac-khu").exists():
             print(f"Chưa thấy thư mục van-phong/ hoặc dac-khu/ trong {GOC}.")
-            print("Giao diện vẫn chạy nhưng sẽ trống. Muốn xem thử: python ui/chu_tich.py --mau")
+            print("Giao diện vẫn chạy nhưng sẽ trống. Muốn xem thử: python3 ui/chu_tich.py --mau")
 
     url = f"http://127.0.0.1:{a.cong}"
     try:
         sv = ThreadingHTTPServer(("127.0.0.1", a.cong), XuLy)
     except OSError:
-        sys.exit(f"Cổng {a.cong} đang bận. Thử: python ui/chu_tich.py --cong {a.cong + 1}")
+        sys.exit(f"Cổng {a.cong} đang bận. Thử: python3 ui/chu_tich.py --cong {a.cong + 1}")
     print(f"Dữ liệu: {GOC}")
     print(f"Mở trình duyệt: {url}   (Ctrl+C để dừng)")
     if not a.khong_mo:

@@ -430,7 +430,7 @@ function ve(){
 }
 async function tai(){
   try{ const r=await fetch('/api/du-lieu',{cache:'no-store'}); D=await r.json(); ve(); }
-  catch(e){ $('#main').innerHTML='<div class="empty">Không kết nối được máy chủ. Kiểm tra cửa sổ đang chạy <code>python ui/chu_tich.py</code>.</div>'; }
+  catch(e){ $('#main').innerHTML='<div class="empty">Không kết nối được máy chủ. Kiểm tra cửa sổ đang chạy <code>python3 ui/chu_tich.py</code>.</div>'; }
 }
 window.addEventListener('hashchange', ()=>{ ve(); window.scrollTo(0,0); });
 

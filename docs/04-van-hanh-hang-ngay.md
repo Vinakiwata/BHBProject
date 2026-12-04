@@ -4,7 +4,7 @@ Tập đoàn chạy trong Claude Code, ở thư mục gốc của repo này. M�
 
 ## Chuẩn bị một lần
 
-1. Cài [Claude Code](https://docs.claude.com/en/docs/claude-code/overview) và Python 3.8+.
+1. Cài [Claude Code](https://docs.claude.com/en/docs/claude-code/overview) và Python 3.8+. Trên macOS, lệnh là `python3`; nếu báo không tìm thấy thì chạy `xcode-select --install`.
 2. Lấy repo về máy:
    ```bash
    git clone https://github.com/Vinakiwata/BHBProject.git
@@ -17,7 +17,7 @@ Tập đoàn chạy trong Claude Code, ở thư mục gốc của repo này. M�
 |---|---|---|
 | Đầu ngày | Mở Claude Code, gõ `/bat-dau-phien` | Terminal trong thư mục repo: `claude` |
 | Khi cần | Giao việc: gõ thẳng vào Claude Code, hoặc `/giao-viec <nội dung>`, hoặc dùng form trên giao diện | Claude Code hoặc giao diện |
-| Khi có phiếu | Mở giao diện, đọc phiếu và tài liệu đính kèm, bấm Duyệt / Hỏi thêm / Từ chối | `python ui/chu_tich.py` |
+| Khi có phiếu | Mở giao diện, đọc phiếu và tài liệu đính kèm, bấm Duyệt / Hỏi thêm / Từ chối | `python3 ui/chu_tich.py` |
 | Sau khi duyệt | Gõ `/bat-dau-phien` (hoặc "thi hành quyết định") để Tổng điều phối làm tiếp | Claude Code |
 | Cuối ngày | Gõ `/bao-cao-ngay` | Claude Code |
 
@@ -54,7 +54,8 @@ Tổng điều phối commit sau mỗi đơn vị việc và `git push` cuối p
 
 | Hiện tượng | Xử lý |
 |---|---|
-| Giao diện báo "Cổng 8765 đang bận" | `python ui/chu_tich.py --cong 8766` |
+| `command not found: python` | Trên macOS dùng `python3`. Chưa có `python3` thì chạy `xcode-select --install` |
+| Giao diện báo "Cổng 8765 đang bận" | `python3 ui/chu_tich.py --cong 8766` |
 | Giao diện trống | Kiểm tra đang chạy ở thư mục gốc repo, không phải `--mau` |
 | Tổng điều phối làm việc phải duyệt mà chưa có phiếu | Nhắc "kiểm tra ma trận quyền hạn trong CLAUDE.md"; báo lại để sửa luật |
 | `git pull` báo xung đột | Không tự sửa; nhờ Tổng điều phối giải thích xung đột rồi Chủ tịch quyết |

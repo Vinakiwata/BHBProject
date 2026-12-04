@@ -4,14 +4,16 @@ Giao diện web chạy trên máy tính của Chủ tịch. Nó đọc và ghi t
 
 ## Chạy
 
-Cần Python 3.8 trở lên, không phải cài thêm thư viện.
+Cần Python 3.8 trở lên, không phải cài thêm thư viện. macOS/Linux dùng lệnh `python3`; Windows dùng `python` hoặc `py`.
+
+macOS chưa có Python: chạy `xcode-select --install`, hoặc tải bộ cài ở python.org.
 
 ```bash
 # Xem thử với dữ liệu mẫu (mỗi lần chạy là một bản sao mới, thao tác không ảnh hưởng repo)
-python ui/chu_tich.py --mau
+python3 ui/chu_tich.py --mau
 
 # Chạy với dữ liệu thật của tập đoàn (thư mục gốc repo)
-python ui/chu_tich.py
+python3 ui/chu_tich.py
 ```
 
 Trình duyệt tự mở `http://127.0.0.1:8765`. Tham số khác: `--cong 9000` để đổi cổng, `--goc <thư mục>` để chỉ định thư mục dữ liệu, `--khong-mo` để không tự mở trình duyệt.
