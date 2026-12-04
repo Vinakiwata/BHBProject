@@ -15,7 +15,7 @@ Thiết kế đầy đủ: `docs/01-thiet-ke-tap-doan-vong-2.md`. Định dạng
 ## Cơ cấu
 
 - **Văn phòng tập đoàn** (`van-phong/`): Tổng điều phối + 4 ban (subagent trong `.claude/agents/`).
-- **Đặc khu** (`dac-khu/<ma>-<ten>/`): mỗi đặc khu có `hien-chuong.md`, `CLAUDE.md` riêng, các thư mục `nhan-viec/ dang-lam/ ban-giao/ bao-cao/`.
+- **Đặc khu** (`dac-khu/<ma>-<ten>/`): dựng theo mô hình chuẩn `docs/05-mo-hinh-dac-khu-chuan.md` (khuôn `templates/dac-khu-chuan/`): `hien-chuong.md`, `CLAUDE.md` riêng, thư mục `nhan-viec/ dang-lam/ ban-giao/ san-pham/ bao-cao/`, 5 bộ phận khung + 2–4 tổ sản xuất.
 - Giai đoạn 1 dự kiến 3 đặc khu: Quy hoạch kiến trúc (DK-KT), Xây dựng (DK-XD), Truyền thông (DK-TT). Đặc khu nào chưa có thư mục thì **chưa tồn tại**. Không tự tạo đặc khu: mở đặc khu là việc phải Chủ tịch duyệt.
 
 ## Ma trận quyền hạn (bắt buộc tuân thủ)
@@ -51,6 +51,7 @@ Chạy skill `bat-dau-phien` (hoặc Chủ tịch gõ `/bat-dau-phien`): đọc 
 |---|---|
 | `bat-dau-phien` | Đầu mỗi phiên làm việc |
 | `giao-viec` | Có lệnh mới cần chia thành việc cho đặc khu |
+| `chay-dac-khu` | Một việc của đặc khu cần làm tiếp (vòng đời 7 bước, Tổng điều phối gọi lần lượt từng agent) |
 | `trinh-duyet` | Việc cần Chủ tịch duyệt (theo ma trận quyền hạn) |
 | `bao-cao-ngay` | Cuối ngày, hoặc Chủ tịch hỏi tình hình |
 | `dong-bo-claude` | Chủ tịch nhắn "đồng bộ"; sau khi lập phiếu mới (chỉ trong phiên Claude có công cụ artifact) |
