@@ -6,7 +6,9 @@ description: Tổng hợp báo cáo ngày của tập đoàn cho Chủ tịch - 
 # Báo cáo ngày
 
 ## 1. Báo cáo của từng đặc khu
-Với mỗi thư mục trong `dac-khu/`, nếu chưa có `bao-cao/<hôm nay>.md` thì tạo:
+Với mỗi thư mục trong `dac-khu/`: gọi subagent `van-hanh-<ma>` của đặc khu đó. Agent này ghi `bao-cao/<hôm nay>.md` theo mẫu chung, có KPI. Commit mọi việc bàn giao trong ngày trước khi gọi, vì agent đếm bằng `git log`.
+
+Chỉ khi đặc khu chưa có agent `van-hanh-<ma>`, Tổng điều phối mới tự ghi theo mẫu tối thiểu:
 
 ```markdown
 ---

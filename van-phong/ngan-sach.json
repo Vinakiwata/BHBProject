@@ -3,6 +3,7 @@
   "don_vi": "USD",
   "nguong_canh_bao": 80,
   "cac_don_vi": {
-    "VAN-PHONG": {"ten": "Văn phòng tập đoàn", "han_muc": 0, "da_dung": 0}
+    "VAN-PHONG": {"ten": "Văn phòng tập đoàn", "han_muc": 0, "da_dung": 0},
+    "DK-KT": {"ten": "Quy hoạch kiến trúc", "han_muc": 0, "da_dung": 0}
   }
 }

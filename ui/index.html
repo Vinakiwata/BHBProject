@@ -83,6 +83,8 @@ tr.click{cursor:pointer} tr.click:hover td{background:#faf9f6}
 .prose h3,.prose h4,.prose h5{margin:18px 0 6px;font-size:14.5px}
 .prose p{margin:8px 0}
 .prose ul,.prose ol{margin:6px 0;padding-left:22px}
+.prose pre{background:var(--code,#f1efe9);padding:12px;border-radius:8px;font-size:13px}
+.so-do{border-top:0;padding:4px 0}.so-do summary{font-weight:500;color:var(--muted);font-size:13px}
 .prose code{background:#f1efe9;padding:1px 5px;border-radius:5px;font-size:13px}
 .prose table{margin:10px 0;font-size:14px}
 .prose td,.prose th{padding:7px 8px}
@@ -163,6 +165,8 @@ function md(src){
   const isT=l=>/^\s*\|/.test(l), isH=l=>/^#{1,4} /.test(l), isLi=l=>/^\s*[-*] /.test(l), isOl=l=>/^\s*\d+\. /.test(l);
   while(i<L.length){
     const l=L[i];
+    if(/^```/.test(l)){ const lang=l.slice(3).trim(), b=[]; i++; while(i<L.length&&!/^```/.test(L[i])) b.push(L[i++]); i++;
+      o+= lang==='mermaid' ? `<details class="so-do"><summary>Mã sơ đồ (xem hình trên GitHub, hoặc bản dạng chữ bên dưới)</summary><pre class="scroll"><code>${b.join('\n')}</code></pre></details>` : `<pre class="scroll"><code>${b.join('\n')}</code></pre>`; continue; }
     if(isT(l)){ const r=[]; while(i<L.length&&isT(L[i])) r.push(L[i++]);
       const cells=x=>x.trim().replace(/^\||\|$/g,'').split('|').map(c=>inl(c.trim()));
       const rows=r.filter(x=>!/^[\s|:-]+$/.test(x)); const h=cells(rows.shift()||'');
@@ -171,7 +175,7 @@ function md(src){
     if(isLi(l)){ let it=''; while(i<L.length&&isLi(L[i])) it+=`<li>${inl(L[i++].replace(/^\s*[-*] /,''))}</li>`; o+=`<ul>${it}</ul>`; continue; }
     if(isOl(l)){ let it=''; while(i<L.length&&isOl(L[i])) it+=`<li>${inl(L[i++].replace(/^\s*\d+\. /,''))}</li>`; o+=`<ol>${it}</ol>`; continue; }
     if(!l.trim()){ i++; continue; }
-    const p=[]; while(i<L.length&&L[i].trim()&&!isT(L[i])&&!isH(L[i])&&!isLi(L[i])&&!isOl(L[i])) p.push(L[i++]);
+    const p=[]; while(i<L.length&&L[i].trim()&&!/^```/.test(L[i])&&!isT(L[i])&&!isH(L[i])&&!isLi(L[i])&&!isOl(L[i])) p.push(L[i++]);
     o+=`<p>${inl(p.join(' '))}</p>`;
   }
   return o;
@@ -312,7 +316,7 @@ function manTep(duong){
     try{ const r=await fetch('/api/tep?duong='+encodeURIComponent(duong)); const j=await r.json(); if(!r.ok) throw new Error(j.loi);
       const m=Object.entries(j.meta||{}); o.innerHTML=(m.length?`<div class="meta" style="margin-top:0">${m.map(([k,v])=>`<div><span>${esc(k)}</span><b>${esc(v)}</b></div>`).join('')}</div>`:'')+`<div class="prose">${/\.md$/.test(duong)?md(j.noi_dung):'<pre>'+esc(j.noi_dung)+'</pre>'}</div>`; }
     catch(x){ o.innerHTML=`<div class="err">${esc(x.message)}</div>`; } },0);
-  return `<div class="crumb">${quay}</div><h1>${esc(duong.split('/').pop())}</h1><p class="sub"><code>${esc(duong)}</code></p><div class="card" id="tep"><span class="muted">Đang tải…</span></div>`;
+  return `<div class="crumb">${quay}</div><h1>${esc(duong.split('/').pop())}</h1><p class="sub"><code>${esc(duong)}</code> · <a style="color:var(--accent)" href="https://github.com/Vinakiwata/BHBProject/blob/main/${duong.split('/').map(encodeURIComponent).join('/')}" target="_blank" rel="noopener">Mở trên GitHub (có hình sơ đồ)</a></p><div class="card" id="tep"><span class="muted">Đang tải…</span></div>`;
 }
 function manDuAn(ma){
   if(ma){ const d=duAn(ma); if(!d) return '<div class="empty">Không tìm thấy dự án.</div>';

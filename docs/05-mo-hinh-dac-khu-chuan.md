@@ -50,6 +50,37 @@ flowchart TB
     BHT -. dựng từ khuôn .-> DK
 ```
 
+**Sơ đồ dạng chữ** (đọc được ở mọi nơi):
+
+```text
+CHỦ TỊCH ─ duyệt 4 nhóm việc · chọn phương án
+   │  lệnh ↓        ↑ phiếu trình, báo cáo
+TỔNG ĐIỀU PHỐI (phiên Claude chính) ─ giao việc, gọi lần lượt từng agent
+   ├─ Ban Kiểm soát ...... rà mọi phiếu trước khi trình (chỉ đọc)
+   ├─ Ban Tài chính ...... hạn mức, chi phí AI
+   ├─ Ban Chiến lược ..... kế hoạch, KPI
+   └─ Ban Hạ tầng AI ..... dựng đặc khu từ khuôn
+        │
+        ▼
+ĐẶC KHU (ví dụ DK-KT, thư mục dac-khu/<tên>/)
+   ├─ Hiến chương (hien-chuong.md) ..... sứ mệnh, quyền hạn, tiêu chuẩn, KPI
+   ├─ Luật riêng (CLAUDE.md) ........... cách làm việc trong đặc khu
+   ├─ 5 BỘ PHẬN KHUNG (giống nhau ở mọi đặc khu)
+   │    ├─ Trưởng đặc khu ........ lập kế hoạch việc
+   │    ├─ Nghiên cứu & Yêu cầu .. làm rõ đề bài, tra cứu
+   │    ├─ Kiểm định ............. chấm theo tiêu chí (chỉ đọc)
+   │    ├─ Thị trường ............ đầu mối, bàn giao
+   │    └─ Vận hành & Báo cáo .... tiến độ, báo cáo ngày, KPI
+   ├─ TỔ SẢN XUẤT (2–4 tổ, riêng từng lĩnh vực)
+   │    DK-KT: Khảo sát & pháp lý · Thiết kế ý tưởng · Thiết kế kỹ thuật · Diễn họa
+   └─ THƯ MỤC CÔNG VIỆC
+        nhan-viec/ → dang-lam/ → ban-giao/   (trạng thái việc = thư mục chứa nó)
+        san-pham/<mã việc>/                  (file sản phẩm)
+        bao-cao/                             (báo cáo ngày)
+        │
+        └─ hồ sơ bàn giao ──► ĐẶC KHU KHÁC (qua hop-dong-noi-bo/)
+```
+
 **Đọc sơ đồ:** Chủ tịch chỉ làm việc với Tổng điều phối. Tổng điều phối đưa việc vào `nhan-viec/` của đặc khu, rồi **lần lượt gọi** từng agent của đặc khu, từ Trưởng đến các tổ, Kiểm định, Thị trường và Vận hành. Việc phải gọi lần lượt là do giới hạn của Claude Code: subagent không gọi được subagent khác. Vì vậy Trưởng đặc khu chỉ **lập kế hoạch**, không tự sai các tổ. Người điều khiển vòng đời là Tổng điều phối, theo skill `chay-dac-khu`.
 
 ## 2. Chi tiết từng thành phần
@@ -115,12 +146,25 @@ flowchart LR
     Q --> C
     C --> D["3. Tổ sản xuất<br/>làm từng bước<br/>→ san-pham/"]
     D --> E{"4. Kiểm định<br/>đạt?"}
-    E -->|không, tối đa 2 vòng| D
+    E -->|"không: sửa 1 lần, chấm lại<br/>lần 2 vẫn không đạt: báo Chủ tịch"| D
     E -->|đạt| F{"5. Thuộc 4 nhóm<br/>phải duyệt?"}
     F -->|có| G(["Phiếu trình<br/>→ chờ Chủ tịch"])
     G --> H
     F -->|không| H["6. Thị trường<br/>bàn giao<br/>→ ban-giao/"]
     H --> I["7. Vận hành<br/>ghi báo cáo<br/>· commit"]
+```
+
+**Dạng chữ:**
+
+```text
+0 Kiểm tra hạn mức > 0
+1 Trưởng lập kế hoạch ............ nhan-viec/ → dang-lam/
+2 Nghiên cứu làm rõ đề bài ....... thiếu thông tin → hỏi Chủ tịch
+3 Tổ sản xuất làm từng bước ...... → san-pham/<mã việc>/
+4 Kiểm định ...................... không đạt → sửa 1 lần, chấm lại; lần 2 vẫn không đạt → báo Chủ tịch
+5 Thuộc 4 nhóm phải duyệt? ....... có → phiếu trình, chờ Chủ tịch
+6 Thị trường bàn giao ............ dang-lam/ → ban-giao/ · commit
+7 Vận hành ghi báo cáo ........... bao-cao/<ngày>.md · commit
 ```
 
 | Bước | Agent | Đầu ra kiểm tra được |

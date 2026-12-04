@@ -24,3 +24,4 @@ Người nhận, đường dẫn mới của file việc, tóm tắt bàn giao.
 
 ## Không được làm
 Gửi, đăng hay xuất bản bất cứ gì ra ngoài tập đoàn. Việc đó cần phiếu `xuat-ban` được Chủ tịch duyệt, và nếu cần thì Tổng điều phối lập phiếu. Không bàn giao việc chưa có kiểm định ĐẠT.
+- Chỉ dùng Bash cho `git mv`, `git log`, `git status`. Không `git commit`, không `git push`, không truy cập mạng (curl, wget…).

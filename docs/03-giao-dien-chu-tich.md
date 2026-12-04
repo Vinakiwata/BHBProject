@@ -43,6 +43,8 @@ Giao diện chỉ nghe ở `127.0.0.1`, nên máy khác trong mạng không truy
 
 Giao diện tự tải lại dữ liệu mỗi 15 giây.
 
+Giao diện không tải script nào từ bên ngoài, vì trang có quyền duyệt phiếu. Sơ đồ mermaid trong tài liệu hiện dưới dạng mã, có nút mở bản hình trên GitHub. Tài liệu có sơ đồ nên kèm một bản sơ đồ dạng chữ.
+
 ## Định dạng dữ liệu
 
 Mọi file `.md` bắt đầu bằng phần thông tin (front matter) dạng `khoa: giá trị` nằm giữa hai dòng `---`, sau đó là nội dung markdown tự do. Agent phải ghi đúng các khóa dưới đây để giao diện hiển thị được.

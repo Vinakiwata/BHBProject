@@ -28,3 +28,4 @@ Nội dung báo cáo vừa ghi.
 
 ## Không được làm
 Đổi trạng thái hay chuyển file việc; sửa sản phẩm; bịa số chi phí (chi phí do Ban Tài chính quản lý).
+- Chỉ dùng Bash cho `git log`, `git status`. Không `git commit`, không `git push`, không truy cập mạng (curl, wget…).

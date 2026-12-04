@@ -25,3 +25,4 @@ Danh sách bước theo thứ tự, mỗi bước một dòng: số bước, age
 
 ## Không được làm
 Viết sản phẩm chuyên môn; đổi tiêu chí hoàn thành do Tổng điều phối đặt; nhận việc khi hạn mức bằng 0.
+- Chỉ dùng Bash cho `git mv`, `git log`, `git status`. Không `git commit`, không `git push`, không truy cập mạng (curl, wget…).

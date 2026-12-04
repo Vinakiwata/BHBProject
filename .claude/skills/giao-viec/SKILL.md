@@ -18,7 +18,7 @@ description: Biến một lệnh của Chủ tịch (trong chat hoặc file van-
 - Lệnh thuộc dự án mới: tạo `du-an/DA-xxx.md` (`trang_thai: dang-chay`, `giai_doan` = đặc khu làm đầu tiên).
 
 ## 4. Tạo việc
-Mỗi việc một file `dac-khu/<thu-muc>/nhan-viec/<KT|XD|TT>-xxx.md`:
+Mỗi việc một file `dac-khu/<thu-muc>/nhan-viec/<KT|XD|TT>-xxx.md`, theo mẫu `templates/dac-khu-chuan/viec-mau.md`:
 
 ```markdown
 ---
@@ -29,6 +29,7 @@ to: <tên tổ theo hiến chương>
 nguoi_lam:
 han: YYYY-MM-DD
 uu_tien: cao | thuong | thap
+tien_do: 0
 lenh: L-20261204-101500
 ---
 ## Yêu cầu

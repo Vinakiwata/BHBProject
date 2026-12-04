@@ -1,3 +1,11 @@
+---
+ma: DK-<VIẾT TẮT>
+ten: <Tên đặc khu>
+linh_vuc: <một câu>
+su_menh: <một câu>
+thu_tu: <số thứ tự hiển thị>
+truong: truong-<mã viết thường>
+---
 # Hiến chương Đặc khu <Tên>
 
 ## 1. Định danh
