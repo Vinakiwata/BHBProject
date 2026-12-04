@@ -152,7 +152,7 @@ Nguyên tắc triển khai:
 
 Làm theo 4 bước. Mỗi bước chỉ bắt đầu khi bước trước đạt điều kiện chuyển.
 
-1. **Dựng khung tập đoàn.** Tạo thư mục, `CLAUDE.md` gốc, agent Tổng điều phối, 4 ban, và các skill giao-viec, trinh-duyet.
+1. ✅ **Dựng khung tập đoàn** (xong 2026-12-04). Tạo thư mục, `CLAUDE.md` gốc, agent Tổng điều phối, 4 ban, và các skill giao-viec, trinh-duyet.
     - Điều kiện chuyển: giao một việc thử, việc đi đúng luồng và có phiếu trình duyệt trong `cho-duyet/`.
 2. **Chạy thử một đặc khu: Quy hoạch kiến trúc.** Viết Hiến chương DK-KT, tạo các agent, chạy một dự án nội bộ nhỏ từ đầu đến cuối.
     - Điều kiện chuyển: sản phẩm qua được Kiểm định và Ban Kiểm soát, Chủ tịch duyệt.
@@ -165,5 +165,6 @@ Việc tiếp theo:
 - [ ] Chủ tịch chọn tên tập đoàn và tên riêng cho các đặc khu (nếu muốn)
 - [ ] Chủ tịch chọn dự án nội bộ đầu tiên để chạy thử DK-KT
 - [ ] Chủ tịch đặt ngân sách chi phí AI mỗi tháng cho từng đặc khu
-- [ ] Claude viết `CLAUDE.md` gốc và file agent Tổng điều phối (bước 1)
+- [x] Claude viết `CLAUDE.md` gốc và file agent Tổng điều phối (bước 1)
+- [ ] Chủ tịch duyệt phiếu PD-001 mở Đặc khu Quy hoạch kiến trúc
 - [ ] Theo dõi @SpamBot để biết khi nào tài khoản Telegram hết bị giới hạn

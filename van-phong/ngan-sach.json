@@ -1,0 +1,8 @@
+{
+  "thang": "2026-12",
+  "don_vi": "USD",
+  "nguong_canh_bao": 80,
+  "cac_don_vi": {
+    "VAN-PHONG": {"ten": "Văn phòng tập đoàn", "han_muc": 0, "da_dung": 0}
+  }
+}

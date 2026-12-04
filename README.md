@@ -11,10 +11,13 @@ Repo này lưu toàn bộ quy trình, nội dung và code của dự án.
 | [docs/01-thiet-ke-tap-doan-vong-2.md](docs/01-thiet-ke-tap-doan-vong-2.md) | Thiết kế tập đoàn: cơ cấu, quyền hạn, 3 đặc khu đầu, quy trình, triển khai trên Claude Code, lộ trình |
 | [docs/02-ket-noi-telegram.md](docs/02-ket-noi-telegram.md) | Kênh thông báo Telegram: thiết kế, các bước cài đặt, xử lý khi bị giới hạn spam |
 | [docs/03-giao-dien-chu-tich.md](docs/03-giao-dien-chu-tich.md) | Giao diện Chủ tịch: cách chạy, các màn hình, định dạng file dữ liệu agent phải ghi |
+| [docs/04-van-hanh-hang-ngay.md](docs/04-van-hanh-hang-ngay.md) | Vận hành hằng ngày: mở Claude Code, các lệnh /bat-dau-phien, /giao-viec, /bao-cao-ngay, chi phí, GitHub |
 | [docs/nhat-ky-quyet-dinh.md](docs/nhat-ky-quyet-dinh.md) | Các quyết định đã chốt, theo ngày |
 | [templates/hien-chuong-mau.md](templates/hien-chuong-mau.md) | Mẫu Hiến chương đặc khu (đầu vào của công cụ tạo đặc khu) |
 | [tools/telegram/](tools/telegram/) | Script Python gửi thông báo và nhận duyệt qua Telegram |
 | [ui/](ui/) | Giao diện Chủ tịch (xem, tổng duyệt, giao việc) + dữ liệu mẫu |
+| [CLAUDE.md](CLAUDE.md), [.claude/](.claude/) | Luật tập đoàn (Tổng điều phối), 4 ban (subagent), 4 quy trình (skill) |
+| `van-phong/`, `du-an/`, `dac-khu/`, `hop-dong-noi-bo/` | Dữ liệu thật của tập đoàn |
 
 ## Giao diện Chủ tịch
 
@@ -27,13 +30,14 @@ python ui/chu_tich.py         # dữ liệu thật của tập đoàn
 
 - Thiết kế vòng 2: xong.
 - Giao diện Chủ tịch: xong bản đầu, chạy được với dữ liệu mẫu.
-- Giai đoạn 1 (3 đặc khu: Quy hoạch kiến trúc, Xây dựng, Truyền thông): chưa bắt đầu dựng.
+- Bước 1 – Khung tập đoàn: xong (CLAUDE.md, 4 ban, 4 skill, thư mục dữ liệu).
+- Bước 2 – Đặc khu Quy hoạch kiến trúc: **chờ Chủ tịch duyệt phiếu PD-001**.
 - Telegram: tạm hoãn, chờ @SpamBot gỡ giới hạn tài khoản.
 
 ## Bước tiếp theo
 
-1. Dựng khung tập đoàn trong repo: `CLAUDE.md` gốc, agent Tổng điều phối, 4 ban, skill giao-viec và trinh-duyet.
-2. Chạy thử Đặc khu Quy hoạch kiến trúc với một dự án nội bộ nhỏ.
+1. Chủ tịch mở giao diện (`python ui/chu_tich.py`), đọc và duyệt phiếu PD-001. Ghi vào ô ghi chú dự án nội bộ đầu tiên muốn chạy thử.
+2. Mở Claude Code trong repo, gõ `/bat-dau-phien`. Tổng điều phối sẽ thi hành: Ban Hạ tầng AI dựng Đặc khu Quy hoạch kiến trúc.
 
 ## Bảo mật
 

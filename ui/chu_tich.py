@@ -251,8 +251,24 @@ class XuLy(BaseHTTPRequestHandler):
         elif duong == "/api/du-lieu":
             with KHOA:
                 self.gui(200, quet())
+        elif duong == "/api/tep":
+            self.gui_tep()
         else:
             self.gui(404, {"loi": "Không có trang này"})
+
+    def gui_tep(self):
+        """Đọc một tài liệu văn bản trong thư mục dữ liệu (để xem file đính kèm của phiếu)."""
+        from urllib.parse import parse_qs, urlsplit
+        ten = (parse_qs(urlsplit(self.path).query).get("duong") or [""])[0]
+        p = (GOC / ten).resolve()
+        try:
+            p.relative_to(GOC.resolve())
+        except ValueError:
+            return self.gui(403, {"loi": "Chỉ xem được file trong thư mục dữ liệu"})
+        if p.suffix.lower() not in (".md", ".txt", ".csv", ".json") or not p.is_file():
+            return self.gui(404, {"loi": f"Không mở được {ten}"})
+        meta, body = doc_md(p) if p.suffix.lower() == ".md" else ({}, p.read_text(encoding="utf-8"))
+        self.gui(200, {"duong": ten, "meta": meta, "noi_dung": body})
 
     def do_POST(self):
         ham = HANH_DONG.get(self.path)

@@ -82,7 +82,7 @@ tr.click{cursor:pointer} tr.click:hover td{background:#faf9f6}
 .prose{line-height:1.65}
 .prose h3,.prose h4,.prose h5{margin:18px 0 6px;font-size:14.5px}
 .prose p{margin:8px 0}
-.prose ul{margin:6px 0;padding-left:20px}
+.prose ul,.prose ol{margin:6px 0;padding-left:22px}
 .prose code{background:#f1efe9;padding:1px 5px;border-radius:5px;font-size:13px}
 .prose table{margin:10px 0;font-size:14px}
 .prose td,.prose th{padding:7px 8px}
@@ -160,7 +160,7 @@ function tien(v, dv){ const n = Number(v); if(!v || isNaN(n)) return ''; if(dv==
 function inl(s){ return s.replace(/`([^`]+)`/g,'<code>$1</code>').replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>'); }
 function md(src){
   const L = esc(src||'').split('\n'); let o='', i=0;
-  const isT=l=>/^\s*\|/.test(l), isH=l=>/^#{1,4} /.test(l), isLi=l=>/^\s*[-*] /.test(l);
+  const isT=l=>/^\s*\|/.test(l), isH=l=>/^#{1,4} /.test(l), isLi=l=>/^\s*[-*] /.test(l), isOl=l=>/^\s*\d+\. /.test(l);
   while(i<L.length){
     const l=L[i];
     if(isT(l)){ const r=[]; while(i<L.length&&isT(L[i])) r.push(L[i++]);
@@ -169,8 +169,9 @@ function md(src){
       o+=`<table><tr>${h.map(c=>`<th>${c}</th>`).join('')}</tr>${rows.map(x=>`<tr>${cells(x).map(c=>`<td>${c}</td>`).join('')}</tr>`).join('')}</table>`; continue; }
     if(isH(l)){ const n=l.match(/^#+/)[0].length; o+=`<h${n+2}>${inl(l.replace(/^#+ /,''))}</h${n+2}>`; i++; continue; }
     if(isLi(l)){ let it=''; while(i<L.length&&isLi(L[i])) it+=`<li>${inl(L[i++].replace(/^\s*[-*] /,''))}</li>`; o+=`<ul>${it}</ul>`; continue; }
+    if(isOl(l)){ let it=''; while(i<L.length&&isOl(L[i])) it+=`<li>${inl(L[i++].replace(/^\s*\d+\. /,''))}</li>`; o+=`<ol>${it}</ol>`; continue; }
     if(!l.trim()){ i++; continue; }
-    const p=[]; while(i<L.length&&L[i].trim()&&!isT(L[i])&&!isH(L[i])&&!isLi(L[i])) p.push(L[i++]);
+    const p=[]; while(i<L.length&&L[i].trim()&&!isT(L[i])&&!isH(L[i])&&!isLi(L[i])&&!isOl(L[i])) p.push(L[i++]);
     o+=`<p>${inl(p.join(' '))}</p>`;
   }
   return o;
@@ -285,6 +286,7 @@ function chiTietPhieu(p){
       <div><span>Ngày trình</span><b>${esc(p.ngay_tao||'—')}</b></div>
     </div>
     <div class="prose">${md(p.noi_dung)}</div>
+    ${dinhKem(p.noi_dung)}
     ${moQD?`<div class="decide">
       ${p.trang_thai==='hoi-them'?'<p class="small muted" style="margin-top:0">Phiếu đang chờ agent bổ sung thông tin. Chủ tịch vẫn có thể quyết định ngay.</p>':''}
       ${p.kiem_soat!=='dat'?'<p class="small" style="margin-top:0;color:var(--warn)">Lưu ý: phiếu chưa qua Ban Kiểm soát.</p>':''}
@@ -300,6 +302,18 @@ function chiTietPhieu(p){
   </div>`;
 }
 
+function dinhKem(txt){
+  const ds=[...new Set([...(txt||'').matchAll(/`([\w.\-/]+\.(?:md|txt|csv|json))`/g)].map(m=>m[1]))];
+  return ds.length?`<div class="row" style="flex-wrap:wrap;margin-top:12px">${ds.map(d=>`<a class="btn sm" href="#/tep/${encodeURIComponent(d)}">Mở ${esc(d.split('/').pop())}</a>`).join('')}</div>`:'';
+}
+function manTep(duong){
+  const quay = history.length>1 ? '<a href="javascript:history.back()">← Quay lại</a>' : '<a href="#/cho-duyet">← Chờ duyệt</a>';
+  setTimeout(async()=>{ const o=$('#tep'); if(!o) return;
+    try{ const r=await fetch('/api/tep?duong='+encodeURIComponent(duong)); const j=await r.json(); if(!r.ok) throw new Error(j.loi);
+      const m=Object.entries(j.meta||{}); o.innerHTML=(m.length?`<div class="meta" style="margin-top:0">${m.map(([k,v])=>`<div><span>${esc(k)}</span><b>${esc(v)}</b></div>`).join('')}</div>`:'')+`<div class="prose">${/\.md$/.test(duong)?md(j.noi_dung):'<pre>'+esc(j.noi_dung)+'</pre>'}</div>`; }
+    catch(x){ o.innerHTML=`<div class="err">${esc(x.message)}</div>`; } },0);
+  return `<div class="crumb">${quay}</div><h1>${esc(duong.split('/').pop())}</h1><p class="sub"><code>${esc(duong)}</code></p><div class="card" id="tep"><span class="muted">Đang tải…</span></div>`;
+}
 function manDuAn(ma){
   if(ma){ const d=duAn(ma); if(!d) return '<div class="empty">Không tìm thấy dự án.</div>';
     const [tt,cls]=TT_DA[d.trang_thai]||[d.trang_thai,''], vc=tatCaViec().filter(v=>v.du_an===d.ma), ph=D.phieu.filter(p=>p.du_an===d.ma);
@@ -406,9 +420,9 @@ function manNganSach(){
 function ve(){
   if(!D) return;
   const [, man='tong-quan', ma] = (location.hash||'#/tong-quan').split('/');
-  const map={'tong-quan':manTongQuan,'cho-duyet':manChoDuyet,'du-an':manDuAn,'dac-khu':manDacKhu,'viec':manViec,'ngan-sach':manNganSach};
+  const map={'tong-quan':manTongQuan,'cho-duyet':manChoDuyet,'du-an':manDuAn,'dac-khu':manDacKhu,'viec':manViec,'ngan-sach':manNganSach,'tep':manTep};
   $('#main').innerHTML = (map[man]||manTongQuan)(ma ? decodeURIComponent(ma) : undefined);
-  const nhom = man==='viec' ? 'dac-khu' : man;
+  const nhom = man==='viec' ? 'dac-khu' : man==='tep' ? 'cho-duyet' : man;
   document.querySelectorAll('.nav-link').forEach(a=>a.classList.toggle('on', a.dataset.man===nhom));
   const c=D.phieu.filter(p=>p.trang_thai==='cho-duyet').length, nc=$('#nav-count'); nc.hidden=!c; nc.textContent=c;
   const mau = /tapdoan-mau-/.test(D.goc);
@@ -459,7 +473,7 @@ document.addEventListener('click', async e=>{
 });
 
 /* tự tải lại 15 giây/lần, bỏ qua khi đang gõ */
-setInterval(()=>{ const a=document.activeElement; if(a && /^(TEXTAREA|INPUT|SELECT)$/.test(a.tagName)) return; tai(); }, 15000);
+setInterval(()=>{ if(location.hash.startsWith('#/tep/')) return; const a=document.activeElement; if(a && /^(TEXTAREA|INPUT|SELECT)$/.test(a.tagName)) return; tai(); }, 15000);
 tai();
 </script>
 </body>

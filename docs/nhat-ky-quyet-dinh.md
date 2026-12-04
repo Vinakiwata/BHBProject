@@ -4,6 +4,8 @@ Mới nhất ở trên cùng.
 
 | Ngày | Quyết định | Ghi chú |
 |---|---|---|
+| 2026-12-04 | Dựng khung tập đoàn: Tổng điều phối là phiên Claude Code chính (CLAUDE.md); 4 ban là subagent; 4 quy trình là skill. Lập phiếu PD-001 xin mở DK-KT | Bước 1 lộ trình xong |
+| 2026-12-04 | Chi phí AI chỉ ghi khi có nguồn (/cost hoặc trang Usage), không ước lượng | |
 | 2026-12-04 | Giao diện Chủ tịch chạy trên máy tính, đọc/ghi thẳng file trong repo; 5 màn hình: Tổng quan, Chờ duyệt, Dự án, Đặc khu, Ngân sách & Giao việc | Định dạng file: docs/03-giao-dien-chu-tich.md |
 | 2026-12-04 | Mọi quy trình, nội dung, code dự án được lưu vào repo GitHub `Vinakiwata/BHBProject` | |
 | 2026-12-04 | Nền tảng chạy agent: **Claude Code** | Mỗi đặc khu là một thư mục, mỗi bộ phận là một subagent |
