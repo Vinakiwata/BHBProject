@@ -1,0 +1,5 @@
+tools/telegram/tapdoan_config.json
+.env
+__pycache__/
+*.pyc
+.DS_Store

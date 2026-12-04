@@ -1,0 +1,13 @@
+{
+  "chat_id": -1001234567890,
+  "chu_tich_user_id": null,
+  "topics": {
+    "chi_dao": 2,
+    "cho_duyet": 3,
+    "canh_bao": 4,
+    "tai_chinh": 5,
+    "dk_kien_truc": 6,
+    "dk_xay_dung": 7,
+    "dk_truyen_thong": 8
+  }
+}
