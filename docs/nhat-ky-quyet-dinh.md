@@ -4,6 +4,7 @@ Mới nhất ở trên cùng.
 
 | Ngày | Quyết định | Ghi chú |
 |---|---|---|
+| 2026-12-04 | Thêm bản giao diện Chủ tịch chạy trực tiếp trên Claude (artifact có kho dữ liệu); đồng bộ với repo qua skill `dong-bo-claude` | Mở được trên điện thoại, không cần Python |
 | 2026-12-04 | Dựng khung tập đoàn: Tổng điều phối là phiên Claude Code chính (CLAUDE.md); 4 ban là subagent; 4 quy trình là skill. Lập phiếu PD-001 xin mở DK-KT | Bước 1 lộ trình xong |
 | 2026-12-04 | Chi phí AI chỉ ghi khi có nguồn (/cost hoặc trang Usage), không ước lượng | |
 | 2026-12-04 | Giao diện Chủ tịch chạy trên máy tính, đọc/ghi thẳng file trong repo; 5 màn hình: Tổng quan, Chờ duyệt, Dự án, Đặc khu, Ngân sách & Giao việc | Định dạng file: docs/03-giao-dien-chu-tich.md |

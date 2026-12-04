@@ -1,5 +1,16 @@
 # Giao diện Chủ tịch
 
+Có hai bản, cùng màn hình, cùng định dạng dữ liệu:
+
+| Bản | Mở ở đâu | Quyết định được ghi vào repo khi nào |
+|---|---|---|
+| Trên Claude: [Văn phòng Chủ tịch](https://claude.ai/artifact/QJvEJCV8G6Xo19FRVADWiC) | Ứng dụng Claude (web, điện thoại, máy tính) | Khi Chủ tịch nhắn Claude "đồng bộ" (skill `dong-bo-claude`, công cụ `tools/dong-bo/dong_bo.py`) |
+| Chạy từ repo: `python3 ui/chu_tich.py` | Trình duyệt trên máy có repo | Ngay lập tức (ghi file trên máy); lên GitHub ở lần commit kế tiếp |
+
+Bản trên Claude lưu quyết định vào kho dữ liệu của trang (collection `yeu_cau`), hiện "Đã quyết, chờ ghi" và cho phép rút lại trước khi đồng bộ. Chỉ chủ trang (Chủ tịch) được ghi. Mã nguồn: `ui/claude/van-phong-chu-tich.html`.
+
+## Bản chạy từ repo
+
 Giao diện web chạy trên máy tính của Chủ tịch. Nó đọc và ghi thẳng vào các thư mục của tập đoàn trong repo này, nên không cần cơ sở dữ liệu. Agent ghi file, Chủ tịch xem và duyệt trên giao diện, quyết định được ghi lại vào chính các file đó.
 
 ## Chạy

@@ -53,6 +53,7 @@ Chạy skill `bat-dau-phien` (hoặc Chủ tịch gõ `/bat-dau-phien`): đọc 
 | `giao-viec` | Có lệnh mới cần chia thành việc cho đặc khu |
 | `trinh-duyet` | Việc cần Chủ tịch duyệt (theo ma trận quyền hạn) |
 | `bao-cao-ngay` | Cuối ngày, hoặc Chủ tịch hỏi tình hình |
+| `dong-bo-claude` | Chủ tịch nhắn "đồng bộ"; sau khi lập phiếu mới (chỉ trong phiên Claude có công cụ artifact) |
 
 ## Git
 

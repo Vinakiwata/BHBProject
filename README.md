@@ -21,6 +21,10 @@ Repo này lưu toàn bộ quy trình, nội dung và code của dự án.
 
 ## Giao diện Chủ tịch
 
+**Trên Claude (web, điện thoại):** [Văn phòng Chủ tịch](https://claude.ai/artifact/QJvEJCV8G6Xo19FRVADWiC). Bấm duyệt, giao việc ở đó; nhắn Claude "đồng bộ" để ghi vào repo (skill `dong-bo-claude`).
+
+**Trên máy tính, chạy từ repo:**
+
 ```bash
 python3 ui/chu_tich.py --mau   # xem thử với dữ liệu mẫu
 python3 ui/chu_tich.py         # dữ liệu thật của tập đoàn

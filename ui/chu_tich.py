@@ -68,6 +68,17 @@ def bay_gio():
     return dt.datetime.now().strftime("%Y-%m-%d %H:%M")
 
 
+def thoi_diem(du_lieu):
+    """Lúc Chủ tịch bấm (trang trên Claude gửi kèm `luc`), nếu không có thì là bây giờ."""
+    luc = str(du_lieu.get("luc") or "")
+    for dang in ("%Y-%m-%d %H:%M:%S", "%Y-%m-%d %H:%M"):
+        try:
+            return dt.datetime.strptime(luc, dang)
+        except ValueError:
+            pass
+    return dt.datetime.now()
+
+
 def rel(p: Path):
     try:
         return str(p.relative_to(GOC))
@@ -172,7 +183,7 @@ def duyet(du_lieu):
         raise LoiNguoiDung(409, f"Phiếu {ma} đã được xử lý ({hien_tai})")
 
     trang_thai, nhan = QUYET_DINH[qd]
-    luc = bay_gio()
+    luc = thoi_diem(du_lieu).strftime("%Y-%m-%d %H:%M")
     meta["trang_thai"] = trang_thai
     meta["ngay_quyet_dinh"] = luc
     dong = f"- {luc} · {nhan}" + (f": {ghi_chu}" if ghi_chu else "")
@@ -193,7 +204,7 @@ def giao_viec(du_lieu):
     noi_dung = (du_lieu.get("noi_dung") or "").strip()
     if not noi_dung:
         raise LoiNguoiDung(400, "Cần nhập nội dung việc")
-    bay = dt.datetime.now()
+    bay = thoi_diem(du_lieu)
     ma = "L-" + bay.strftime("%Y%m%d-%H%M%S")
     meta = {
         "ma": ma,

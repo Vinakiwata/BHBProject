@@ -17,7 +17,8 @@ Tập đoàn chạy trong Claude Code, ở thư mục gốc của repo này. M�
 |---|---|---|
 | Đầu ngày | Mở Claude Code, gõ `/bat-dau-phien` | Terminal trong thư mục repo: `claude` |
 | Khi cần | Giao việc: gõ thẳng vào Claude Code, hoặc `/giao-viec <nội dung>`, hoặc dùng form trên giao diện | Claude Code hoặc giao diện |
-| Khi có phiếu | Mở giao diện, đọc phiếu và tài liệu đính kèm, bấm Duyệt / Hỏi thêm / Từ chối | `python3 ui/chu_tich.py` |
+| Khi có phiếu | Mở giao diện, đọc phiếu và tài liệu đính kèm, bấm Duyệt / Hỏi thêm / Từ chối | Trang [Văn phòng Chủ tịch](https://claude.ai/artifact/QJvEJCV8G6Xo19FRVADWiC) trên Claude, hoặc `python3 ui/chu_tich.py` |
+| Sau khi bấm trên trang Claude | Nhắn Claude "đồng bộ" | Ứng dụng Claude |
 | Sau khi duyệt | Gõ `/bat-dau-phien` (hoặc "thi hành quyết định") để Tổng điều phối làm tiếp | Claude Code |
 | Cuối ngày | Gõ `/bao-cao-ngay` | Claude Code |
 
