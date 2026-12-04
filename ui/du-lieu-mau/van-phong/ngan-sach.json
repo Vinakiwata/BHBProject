@@ -1,0 +1,27 @@
+{
+  "thang": "2026-12",
+  "don_vi": "USD",
+  "nguong_canh_bao": 80,
+  "cac_don_vi": {
+    "DK-KT": {
+      "ten": "Quy hoạch kiến trúc",
+      "han_muc": 60,
+      "da_dung": 21.4
+    },
+    "DK-XD": {
+      "ten": "Xây dựng",
+      "han_muc": 50,
+      "da_dung": 31.2
+    },
+    "DK-TT": {
+      "ten": "Truyền thông",
+      "han_muc": 40,
+      "da_dung": 33.9
+    },
+    "VAN-PHONG": {
+      "ten": "Văn phòng tập đoàn",
+      "han_muc": 30,
+      "da_dung": 9.8
+    }
+  }
+}

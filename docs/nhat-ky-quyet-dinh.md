@@ -4,6 +4,7 @@ Mới nhất ở trên cùng.
 
 | Ngày | Quyết định | Ghi chú |
 |---|---|---|
+| 2026-12-04 | Giao diện Chủ tịch chạy trên máy tính, đọc/ghi thẳng file trong repo; 5 màn hình: Tổng quan, Chờ duyệt, Dự án, Đặc khu, Ngân sách & Giao việc | Định dạng file: docs/03-giao-dien-chu-tich.md |
 | 2026-12-04 | Mọi quy trình, nội dung, code dự án được lưu vào repo GitHub `Vinakiwata/BHBProject` | |
 | 2026-12-04 | Nền tảng chạy agent: **Claude Code** | Mỗi đặc khu là một thư mục, mỗi bộ phận là một subagent |
 | 2026-12-04 | Giai đoạn đầu chỉ phục vụ **dự án nội bộ** của Chủ tịch | Chưa nhận khách hàng ngoài |
